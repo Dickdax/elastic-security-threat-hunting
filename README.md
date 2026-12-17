@@ -32,7 +32,7 @@ The firewall successfully blocked the observed malicious URL connection attempts
 
 However, the available evidence did not establish that the source device was infected or compromised.
 
-> **Security Notice:** This case study has been sanitized for portfolio purposes. Actual IP addresses, domain names, timestamps, screenshots, and organizational information have been excluded.
+> **Security Notice:** This case study has been sanitized for portfolio purposes. Actual IP addresses, domain names, and organizational information have been redacted or excluded from the text and screenshots.
 
 ---
 
@@ -136,6 +136,12 @@ The firewall logs indicated that certain destinations were blocked because they 
 
 These domains were selected for additional investigation.
 
+The screenshot below shows the Elastic Discover view filtered for malicious URL activity. The first event shows a connection to port 443 with `event.action` and `fortinet.firewall.attack` set to `malicious-url`, a message stating the URL was blocked by the malicious URL list, and a firewall action of `dropped`. The events that follow show allowed (`pass`) HTTP traffic from the same device.
+
+![Elastic Discover showing malicious-url events and firewall actions](images/elastic-discover-malicious-url.png)
+
+*Figure 1: Elastic Discover view of Fortinet FortiGate firewall logs filtered for `malicious-url` (sensitive values redacted).*
+
 ### Step 5: Threat Intelligence Validation
 
 I used VirusTotal to investigate the reputation of a suspicious domain.
@@ -145,6 +151,12 @@ The reputation check showed that multiple security vendors had classified the do
 Some vendor detections were associated with malware and phishing.
 
 This supported the firewall's classification of the destination as potentially harmful.
+
+The VirusTotal detection tab showed 15 out of 93 security vendors flagging the URL, with detections labeled as malicious, malware, and phishing.
+
+![VirusTotal URL detection results showing vendor classifications](images/virustotal-url-detection.png)
+
+*Figure 2: VirusTotal vendor analysis for the suspicious URL (sensitive values redacted).*
 
 ### Step 6: Expanded Network Investigation
 
@@ -402,7 +414,7 @@ The investigation reinforced the importance of evidence-based threat hunting and
 
 This case study is intended for cybersecurity learning and portfolio demonstration.
 
-Sensitive network identifiers, domain names, timestamps, screenshots, and organizational information have been removed or generalized.
+Sensitive network identifiers, domain names, and organizational information have been removed, redacted, or generalized.
 
 The content demonstrates investigation methodology and does not disclose operational network details.
 
