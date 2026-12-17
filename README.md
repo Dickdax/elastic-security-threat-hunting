@@ -138,7 +138,8 @@ These domains were selected for additional investigation.
 
 The screenshot below shows the Elastic Discover view filtered for malicious URL activity. The first event shows a connection to port 443 with `event.action` and `fortinet.firewall.attack` set to `malicious-url`, a message stating the URL was blocked by the malicious URL list, and a firewall action of `dropped`. The events that follow show allowed (`pass`) HTTP traffic from the same device.
 
-![Elastic Discover showing malicious-url events and firewall actions](images/elastic-discover-malicious-url.png)
+![Elastic Discover showing malicious-rl events and firewall actions] <img width="1208" height="486" alt="images_elastic_discover_malicious_url png" src="https://github.com/user-attachments/assets/5b96ceff-ad65-40be-be6f-cd4838fc2cf8" />
+
 
 *Figure 1: Elastic Discover view of Fortinet FortiGate firewall logs filtered for `malicious-url` (sensitive values redacted).*
 
@@ -154,7 +155,8 @@ This supported the firewall's classification of the destination as potentially h
 
 The VirusTotal detection tab showed 15 out of 93 security vendors flagging the URL, with detections labeled as malicious, malware, and phishing.
 
-![VirusTotal URL detection results showing vendor classifications](images/virustotal-url-detection.png)
+![VirusTotal URL detection results showing vendor classifications] <img width="839" height="442" alt="images_virustotal_url_detection png" src="https://github.com/user-attachments/assets/99f0c238-c2a3-4244-b081-8ee0b903591f" />
+
 
 *Figure 2: VirusTotal vendor analysis for the suspicious URL (sensitive values redacted).*
 
